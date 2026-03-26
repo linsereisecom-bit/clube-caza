@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clube Caza — Cadastro Fidelidade</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f4f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header {
+      width: 100%;
+      background: #6B8E3D;
+      color: white;
+      text-align: center;
+      padding: 28px 20px 24px;
+    }
+    .header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: 0.5px; }
+    .header p { margin-top: 6px; font-size: 0.95rem; opacity: 0.9; }
+
+    .beneficios {
+      width: 100%; max-width: 480px; background: #fff;
+      margin: 20px auto 0; border-radius: 12px; padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .beneficios h2 {
+      font-size: 0.95rem; color: #6B8E3D; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
+    }
+    .beneficio-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 8px; font-size: 0.93rem; color: #333;
+    }
+    .beneficio-item .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+
+    .card {
+      width: 100%; max-width: 480px; background: #fff;
+      margin: 16px auto 24px; border-radius: 12px; padding: 24px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card h2 { font-size: 1.1rem; color: #222; margin-bottom: 20px; font-weight: 600; }
+
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 0.88rem; color: #555; margin-bottom: 5px; font-weight: 500; }
+    label span.req { color: #C0392B; }
+
+    input {
+      width: 100%; padding: 13px 14px; border: 1.5px solid #ddd;
+      border-radius: 8px; font-size: 1rem; color: #222;
+      transition: border-color 0.2s; background: #fafafa;
+    }
+    input:focus { outline: none; border-color: #6B8E3D; background: #fff; }
+    input.error { border-color: #C0392B; }
+
+    .error-msg { font-size: 0.82rem; color: #C0392B; margin-top: 4px; display: none; }
+    .error-msg.visible { display: block; }
+
+    button[type="submit"] {
+      width: 100%; padding: 15px; background: #6B8E3D; color: white;
+      border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; margin-top: 8px; transition: background 0.2s, transform 0.1s;
+    }
+    button[type="submit"]:hover { background: #5a7a32; }
+    button[type="submit"]:active { transform: scale(0.98); }
+    button[type="submit"]:disabled { background: #aaa; cursor: not-allowed; }
+
+    .loading { display: none; text-align: center; padding: 16px; color: #666; }
+    .loading.visible { display: block; }
+
+    .success { display: none; text-align: center; padding: 32px 20px; }
+    .success.visible { display: block; }
+    .success .check { font-size: 3.5rem; }
+    .success h2 { color: #6B8E3D; margin: 12px 0 8px; font-size: 1.4rem; }
+    .success p { color: #555; font-size: 0.95rem; line-height: 1.5; }
+    .success .pontos-info {
+      background: #f0f7e6; border-radius: 10px; padding: 16px; margin: 18px 0;
+      color: #3d5c1a; font-size: 0.95rem; font-weight: 500;
+    }
+
+    .already-registered { display: none; text-align: center; padding: 24px 20px; }
+    .already-registered.visible { display: block; }
+    .already-registered .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .already-registered h2 { color: #6B8E3D; margin-bottom: 8px; }
+    .already-registered p { color: #555; font-size: 0.93rem; }
+
+    footer { text-align: center; padding: 16px; font-size: 0.8rem; color: #999; }
+
+    .spinner {
+      display: inline-block; width: 20px; height: 20px;
+      border: 3px solid #ccc; border-top-color: #6B8E3D;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+      margin-right: 8px; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 480px) {
+      .header h1 { font-size: 1.5rem; }
+      .card, .beneficios { margin-left: 12px; margin-right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🍽️ Clube Caza</h1>
+    <p>Cozinha de Afeto · Programa de Fidelidade</p>
+  </div>
+
+  <div class="beneficios">
+    <h2>✨ Seus benefícios</h2>
+    <div class="beneficio-item">
+      <span class="icon">💰</span>
+      <span><strong>1 ponto por R$1 gasto</strong> — basta informar seu CPF na nota fiscal</span>
+    </div>
+    <div class="beneficio-item">
+      <span class="icon">🎁</span>
+      <span><strong>150 pontos = R$25 de cashback</strong> no seu próximo pedido</span>
+    </div>
+    <div class="beneficio-item">
+      <span class="icon">🎂</span>
+      <span><strong>Surpresa no aniversário</strong> — brinde especial no seu mês</span>
+    </div>
+    <div class="beneficio-item">
+      <span class="icon">📲</span>
+      <span><strong>Avisos exclusivos</strong> via WhatsApp sobre promoções</span>
+    </div>
+  </div>
+
+  <div class="card" id="form-card">
+    <h2>Faça seu cadastro grátis</h2>
+    <form id="cadastro-form" novalidate>
+      <div class="form-group">
+        <label for="nome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required>
+        <div class="error-msg" id="erro-nome">Por favor, insira seu nome completo.</div>
+      </div>
+      <div class="form-group">
+        <label for="cpf">CPF <span class="req">*</span></label>
+        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00"
+               inputmode="numeric" maxlength="14" autocomplete="off" required>
+        <div class="error-msg" id="erro-cpf">CPF inválido. Verifique e tente novamente.</div>
+      </div>
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(71) 99999-9999"
+               inputmode="numeric" maxlength="15" autocomplete="tel" required>
+        <div class="error-msg" id="erro-whatsapp">Por favor, insira um número de WhatsApp válido.</div>
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email">
+        <div class="error-msg" id="erro-email">E-mail inválido.</div>
+      </div>
+      <div class="form-group">
+        <label for="nascimento">Data de nascimento</label>
+        <input type="date" id="nascimento" name="nascimento" autocomplete="bday">
+      </div>
+      <button type="submit" id="btn-submit">Entrar no Clube Caza 🍽️</button>
+    </form>
+    <div class="loading" id="loading">
+      <span class="spinner"></span> Salvando cadastro...
+    </div>
+  </div>
+
+  <div class="card success" id="success-card">
+    <div class="check">✅</div>
+    <h2>Cadastro realizado!</h2>
+    <p>Bem-vindo(a) ao <strong>Clube Caza</strong>! 🎉</p>
+    <div class="pontos-info">
+      💰 A cada R$1 gasto informando seu CPF na nota, você ganha <strong>1 ponto</strong>.<br><br>
+      🎁 Com <strong>150 pontos</strong> você resgata <strong>R$25 de cashback</strong>.
+    </div>
+    <p>Guarde este número: <strong>informe seu CPF sempre que pagar</strong> para acumular pontos!</p>
+  </div>
+
+  <div class="card already-registered" id="already-card">
+    <div class="icon">🎉</div>
+    <h2>Você já é membro!</h2>
+    <p>Este CPF já está cadastrado no Clube Caza.<br>
+       Informe seu CPF na nota fiscal para continuar acumulando pontos.</p>
+  </div>
+
+  <footer>Caza – Cozinha de Afeto · Salvador, BA</footer>
+
+  <script>
+    const SUPABASE_URL = 'https://ikdpndiwvgxerpopqgnn.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlrZHBuZGl3dmd4ZXJwb3BxZ25uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzMDg0NTUsImV4cCI6MjA4OTg4NDQ1NX0.GXmIIttaOlUwBpcDirhPFZFqsOjF2lzGUTMswEdmM1o';
+
+    const cpfInput = document.getElementById('cpf');
+    cpfInput.addEventListener('input', () => {
+      let v = cpfInput.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 9)      v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+      else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+      else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+      cpfInput.value = v;
+    });
+
+    const waInput = document.getElementById('whatsapp');
+    waInput.addEventListener('input', () => {
+      let v = waInput.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 10)     v = v.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+      else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+      waInput.value = v;
+    });
+
+    function validarCPF(cpf) {
+      cpf = cpf.replace(/\D/g, '');
+      if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) sum += parseInt(cpf[i]) * (10 - i);
+      let r = (sum * 10) % 11;
+      if (r === 10 || r === 11) r = 0;
+      if (r !== parseInt(cpf[9])) return false;
+      sum = 0;
+      for (let i = 0; i < 10; i++) sum += parseInt(cpf[i]) * (11 - i);
+      r = (sum * 10) % 11;
+      if (r === 10 || r === 11) r = 0;
+      return r === parseInt(cpf[10]);
+    }
+
+    function setError(fieldId, errId, show) {
+      document.getElementById(fieldId).classList.toggle('error', show);
+      document.getElementById(errId).classList.toggle('visible', show);
+    }
+
+    document.getElementById('cadastro-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome   = document.getElementById('nome').value.trim();
+      const cpfRaw = document.getElementById('cpf').value;
+      const wa     = document.getElementById('whatsapp').value;
+      const email  = document.getElementById('email').value.trim();
+      const nasc   = document.getElementById('nascimento').value;
+
+      let ok = true;
+      if (nome.length < 3) { setError('nome','erro-nome',true); ok=false; } else setError('nome','erro-nome',false);
+      if (!validarCPF(cpfRaw)) { setError('cpf','erro-cpf',true); ok=false; } else setError('cpf','erro-cpf',false);
+      if (wa.replace(/\D/g,'').length < 10) { setError('whatsapp','erro-whatsapp',true); ok=false; } else setError('whatsapp','erro-whatsapp',false);
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email','erro-email',true); ok=false; } else setError('email','erro-email',false);
+      if (!ok) return;
+
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      document.getElementById('cadastro-form').style.display = 'none';
+      document.getElementById('loading').classList.add('visible');
+
+      const cpfLimpo = cpfRaw.replace(/\D/g,'');
+      const digits   = wa.replace(/\D/g,'');
+      const phone    = digits.length <= 11 ? '55'+digits : digits;
+
+      try {
+        const check = await fetch(`${SUPABASE_URL}/rest/v1/customers?cpf=eq.${cpfLimpo}&select=cpf`,
+          { headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` } });
+        const existing = await check.json();
+        document.getElementById('loading').classList.remove('visible');
+        document.getElementById('form-card').querySelector('h2').style.display = 'none';
+        if (existing && existing.length > 0) {
+          document.getElementById('already-card').classList.add('visible'); return;
+        }
+        const ins = await fetch(`${SUPABASE_URL}/rest/v1/customers`, {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                     'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ cpf: cpfLimpo, name: nome, phone, email: email||null,
+            birth_date: nasc||null, tier:'bronze', total_points:0, total_spent:0, visit_count:0 })
+        });
+        if (ins.ok || ins.status === 201) {
+          document.getElementById('success-card').classList.add('visible');
+        } else { throw new Error(await ins.text()); }
+      } catch(err) {
+        document.getElementById('loading').classList.remove('visible');
+        document.getElementById('cadastro-form').style.display = 'block';
+        btn.disabled = false;
+        alert('Erro ao salvar cadastro. Tente novamente.\n\n' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
